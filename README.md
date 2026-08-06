@@ -5,6 +5,10 @@
 Automatically creates readable, transliterated aliases (URL paths) for products of the `market` module when a user leaves the alias field empty.  
 Completely solves the problem of transliteration depending on the site's interface language: now an **internal transliteration function** is used, not tied to Cotonti core language files.
 
+
+<img width="1536" height="1024" alt="Плагин Alias Market PRO для Cotonti" src="https://github.com/user-attachments/assets/d391a901-3851-4b65-a34a-97436121d3a7" />
+
+
 ---
 
 ## Table of contents
