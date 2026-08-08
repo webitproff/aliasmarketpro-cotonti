@@ -134,23 +134,25 @@
     <form method="post" action="{MANAGE_FORM_URL}">
         <div class="table-responsive">
             <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th style="width:60px">ID</th>
-                        <th>{PHP.L.aliasmarketpro_col_title}</th>
-                        <th>{PHP.L.aliasmarketpro_col_metatitle}</th>
-                        <th>{PHP.L.aliasmarketpro_col_alias}</th>
+				<thead>
+					<tr>
+						<th style="width:60px">ID</th>
+						<th>{PHP.L.aliasmarketpro_col_title}</th>
+						<th>{PHP.L.aliasmarketpro_col_metatitle}</th>
+						<th>{PHP.L.aliasmarketpro_col_metadesc}</th>
+						<th>{PHP.L.aliasmarketpro_col_alias}</th>
 					</tr>
 				</thead>
                 <tbody>
-                    <!-- BEGIN: MANAGE_ROW -->
-                    <tr>
-                        <td class="align-middle">{MANAGE_ID}<input type="hidden" name="ids[]" value="{MANAGE_ID}"></td>
-                        <td><input type="text" name="title[{MANAGE_ID}]" value="{MANAGE_TITLE}" class="form-control"></td>
-                        <td><input type="text" name="metatitle[{MANAGE_ID}]" value="{MANAGE_METATITLE}" class="form-control"></td>
-                        <td><input type="text" name="alias[{MANAGE_ID}]" value="{MANAGE_ALIAS}" class="form-control"></td>
+					<!-- BEGIN: MANAGE_ROW -->
+					<tr>
+						<td class="align-middle">{MANAGE_ID}<input type="hidden" name="ids[]" value="{MANAGE_ID}"></td>
+						<td><input type="text" name="title[{MANAGE_ID}]" value="{MANAGE_TITLE}" class="form-control"></td>
+						<td><input type="text" name="metatitle[{MANAGE_ID}]" value="{MANAGE_METATITLE}" class="form-control"></td>
+						<td><input type="text" name="metadesc[{MANAGE_ID}]" value="{MANAGE_METADESC}" class="form-control"></td>
+						<td><input type="text" name="alias[{MANAGE_ID}]" value="{MANAGE_ALIAS}" class="form-control"></td>
 					</tr>
-                    <!-- END: MANAGE_ROW -->
+					<!-- END: MANAGE_ROW -->
                     <!-- BEGIN: MANAGE_EMPTY -->
                     <tr><td colspan="4" class="text-center">{PHP.L.aliasmarketpro_no_items}</td></tr>
                     <!-- END: MANAGE_EMPTY -->
