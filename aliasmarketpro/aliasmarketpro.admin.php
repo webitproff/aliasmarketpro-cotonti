@@ -148,18 +148,21 @@ if ($tab === 'manage') {
         $ids        = $_POST['ids']        ?? [];
         $titles     = $_POST['title']      ?? [];
         $metatitles = $_POST['metatitle']  ?? [];
+		$metadescs  = $_POST['metadesc']   ?? [];
         $aliases    = $_POST['alias']      ?? [];
 
         foreach ($ids as $id) {
             $id        = (int)$id;
             $title     = trim($titles[$id]     ?? '');
             $metatitle = trim($metatitles[$id] ?? '');
+			$metadesc = trim($metadescs[$id] ?? '');
             $alias     = trim($aliases[$id]    ?? '');
 
             if ($id > 0) {
                 Cot::$db->update($db_market, [
                     'fieldmrkt_title'     => $title,
                     'fieldmrkt_metatitle' => $metatitle,
+					'fieldmrkt_metadesc'  => $metadesc,  // новая строка
                     'fieldmrkt_alias'     => $alias,
                 ], "fieldmrkt_id = $id");
             }
@@ -171,11 +174,11 @@ if ($tab === 'manage') {
 
     // Дальше обычное отображение списка
     $total = Cot::$db->query("SELECT COUNT(*) FROM $db_market WHERE fieldmrkt_title != ''")->fetchColumn();
-    $items = Cot::$db->query(
-        "SELECT fieldmrkt_id, fieldmrkt_title, fieldmrkt_alias, fieldmrkt_metatitle
-         FROM $db_market WHERE fieldmrkt_title != ''
-         ORDER BY fieldmrkt_id DESC LIMIT $d, $perPage"
-    )->fetchAll();
+	$items = Cot::$db->query(
+		"SELECT fieldmrkt_id, fieldmrkt_title, fieldmrkt_alias, fieldmrkt_metatitle, fieldmrkt_metadesc
+		 FROM $db_market WHERE fieldmrkt_title != ''
+		 ORDER BY fieldmrkt_id DESC LIMIT $d, $perPage"
+	)->fetchAll();
 
     foreach ($items as $row) {
         $t->assign([
@@ -183,6 +186,7 @@ if ($tab === 'manage') {
             'MANAGE_TITLE'      => htmlspecialchars($row['fieldmrkt_title']),
             'MANAGE_ALIAS'      => htmlspecialchars($row['fieldmrkt_alias']),
             'MANAGE_METATITLE'  => htmlspecialchars($row['fieldmrkt_metatitle']),
+		    'MANAGE_METADESC'   => htmlspecialchars($row['fieldmrkt_metadesc'] ?? ''), // новая строка
         ]);
         $t->parse('MAIN.MANAGE_ROW');
     }
