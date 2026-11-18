@@ -15,52 +15,36 @@
  * Support:          https://abuyfile.com/forums/cotonti/custom/plugs/
  * Source:           https://github.com/webitproff/aliasmarketpro-cotonti
  * 
- * Date: Aug 6Th, 2026
+ * 
+ * Date: 2026-11-18
  * @package aliasmarketpro
- * @version 2.5.1
+ * @version 3.0.0
  * @author webitproff
  * @copyright Copyright (c) webitproff 2026 | https://github.com/webitproff/aliasmarketpro-cotonti
  * @license BSD
  */
 
+
+
 defined('COT_CODE') or die('Wrong URL');
 
-// ========================
-// ИНФОРМАЦИЯ О ПЛАГИНЕ (АДМИНКА)
-// ========================
+// ===== PLUGIN INFO =====
 $L['info_name']  = 'Alias Market PRO';
-$L['info_desc']  = 'Автоматическое создание алиасов товаров из заголовков, если они не заполнены.';
-$L['info_notes'] = 'Новичкам обязательно читать <strong>документацию <a target="_blank" href="https://github.com/webitproff/aliasmarketpro-cotonti">в README.md</a> из репозитория плагина</strong>.';
+$L['info_desc']  = 'Автоматическое создание алиасов товаров из заголовков с настраиваемой длиной.';
+$L['info_notes'] = 'Документация: <a target="_blank" href="https://github.com/webitproff/aliasmarketpro-cotonti">README.md</a>.';
 
-// ========================
-// TITLES AND DESCRIPTIONS (same values, pulled by other keys)
-// ========================
 $L['aliasmarketpro_title'] = $L['info_name'];
 $L['aliasmarketpro_desc']  = $L['info_desc'];
 $L['aliasmarketpro_name']  = $L['info_name'];
 
-// ========================
-// НАСТРОЙКИ ПЛАГИНА (АДМИНКА)
-// ========================
-
-// --- Транслитерация ---
+// ===== SETTINGS =====
 $L['cfg_translit']      = 'Транслитерировать нелатинские символы';
-$L['cfg_translit_hint'] = 'Если включено, кириллические заголовки будут преобразованы в латиницу.';
+$L['cfg_translit_hint'] = 'Кириллица будет преобразована в латиницу перед генерацией алиаса.';
 
-// --- Добавление ID в начало ---
-$L['cfg_prepend_id']      = 'Добавить ID товара в начало алиаса';
-$L['cfg_prepend_id_hint'] = 'Например, "123-название-товара" вместо простого "название-товара".';
+$L['cfg_lowercase']      = 'Приводить алиас к нижнему регистру';
+$L['cfg_lowercase_hint'] = 'Все буквы алиаса станут строчными.';
 
-// --- Действие при дубликате ---
-$L['cfg_on_duplicate']        = 'Поведение при обнаружении дубликата алиаса';
-$L['cfg_on_duplicate_hint']   = 'Что добавить к алиасу, если такой уже существует (если ID не добавляется в начало).';
-$L['cfg_on_duplicate_params'] = [
-    'ID'     => 'ID товара',
-    'Random' => 'Случайное число (2-99)',
-];
-
-// --- Разделитель слов ---
-$L['cfg_sep']        = 'Разделитель слов в алиасе';
+$L['cfg_sep']        = 'Разделитель слов';
 $L['cfg_sep_hint']   = 'Символ, которым заменяются пробелы между словами.';
 $L['cfg_sep_params'] = [
     '-' => 'Дефис (-)',
@@ -68,34 +52,50 @@ $L['cfg_sep_params'] = [
     '.' => 'Точка (.)',
 ];
 
-// --- Нижний регистр ---
-$L['cfg_lowercase']      = 'Приводить алиас к нижнему регистру';
-$L['cfg_lowercase_hint'] = 'Все буквы алиаса станут строчными.';
+$L['cfg_max_length']        = 'Максимальная длина алиаса';
+$L['cfg_max_length_hint']   = 'Символов в итоговом алиасе, включая префикс ID и суффикс уникализации. При превышении алиас обрезается по последнему целому слову.';
+$L['cfg_max_length_params'] = [
+    '24' => '24 символа',
+    '36' => '36 символов',
+    '52' => '52 символа',
+    '78' => '78 символов',
+];
 
-// ========================
-// СООБЩЕНИЯ И ИНТЕРФЕЙС АДМИНКИ
-// ========================
+$L['cfg_prepend_id']      = 'Добавлять ID товара в начало алиаса';
+$L['cfg_prepend_id_hint'] = 'Например, <code>123-nazvanie-tovara</code>. Гарантирует уникальность без суффикса.';
 
-// --- Статистика ---
-$L['aliasmarketpro_tab_stats']   = 'Статистика';
-$L['aliasmarketpro_tab_list']    = 'Списки и Алиасы';
-$L['aliasmarketpro_tab_manage']  = 'Управление';
+$L['cfg_on_duplicate']        = 'Стратегия уникализации при дубликате';
+$L['cfg_on_duplicate_hint']   = 'Что добавлять в конец алиаса, если такой уже существует (при выключенном «prepend ID»). <strong>Hash</strong> — детерминированный 6-символьный хэш; <strong>ID</strong> — ID товара; <strong>Random</strong> — случайное 2–9999.';
+$L['cfg_on_duplicate_params'] = [
+    'ID'     => 'ID товара (детерминированный)',
+    'Hash'   => 'Хэш заголовка (детерминированный)',
+    'Random' => 'Случайное число (2–9999)',
+];
 
-$L['aliasmarketpro_stats_total_items']      = 'Всего товаров';
-$L['aliasmarketpro_stats_with_alias']       = 'С алиасом';
-$L['aliasmarketpro_stats_without_alias']    = 'Без алиаса';
+$L['cfg_perpage_list']        = 'Записей на страницу — вкладка «Списки и Алиасы»';
+$L['cfg_perpage_list_hint']   = 'Число записей на одной странице списка.';
+$L['cfg_perpage_manage']      = 'Записей на страницу — вкладка «Управление»';
+$L['cfg_perpage_manage_hint'] = 'Число записей на одной странице редактирования.';
+
+// ===== ADMIN UI =====
+$L['aliasmarketpro_tab_stats']  = 'Статистика';
+$L['aliasmarketpro_tab_list']   = 'Списки и Алиасы';
+$L['aliasmarketpro_tab_manage'] = 'Управление';
+
+$L['aliasmarketpro_stats_total_items']       = 'Всего товаров';
+$L['aliasmarketpro_stats_with_alias']        = 'С алиасом';
+$L['aliasmarketpro_stats_without_alias']     = 'Без алиаса';
 $L['aliasmarketpro_stats_without_metatitle'] = 'Без Meta Title';
 
-// --- Таблицы ---
-$L['aliasmarketpro_col_title']      = 'Заголовок';
-$L['aliasmarketpro_col_metatitle']  = 'Meta Title';
-$L['aliasmarketpro_col_alias']      = 'Алиас';
-$L['aliasmarketpro_no_items']       = 'Товаров нет';
+$L['aliasmarketpro_col_pcod']      = 'Артикул';
+$L['aliasmarketpro_col_title']     = 'Заголовок';
+$L['aliasmarketpro_col_metatitle'] = 'Meta Title';
+$L['aliasmarketpro_col_alias']     = 'Алиас';
+$L['aliasmarketpro_no_items']      = 'Товаров нет';
 
-// --- Действия ---
-$L['create_aliases'] = 'Создать алиасы';
-$L['aliases_written'] = 'Алиасов записано: {$count}';
+$L['create_aliases']                = 'Создать алиасы';
+$L['aliases_written']               = 'Алиасов записано: {$count}';
 $L['aliasmarketpro_update_success'] = 'Данные успешно обновлены';
-$L['aliasmarketpro_aliases_cleared'] = 'Все алиасы очищены';
-$L['aliasmarketpro_clear_all'] = 'Очистить все алиасы';
-$L['aliasmarketpro_confirm_clear'] = 'Вы уверены, что хотите очистить все алиасы?';
+$L['aliasmarketpro_aliases_cleared']= 'Все алиасы очищены';
+$L['aliasmarketpro_clear_all']      = 'Очистить все алиасы';
+$L['aliasmarketpro_confirm_clear']  = 'Вы уверены, что хотите очистить все алиасы?';

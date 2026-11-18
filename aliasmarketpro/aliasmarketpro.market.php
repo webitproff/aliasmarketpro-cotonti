@@ -16,18 +16,23 @@ Hooks=market.add.add.done,market.edit.update.done
  * Support:          https://abuyfile.com/forums/cotonti/custom/plugs/
  * Source:           https://github.com/webitproff/aliasmarketpro-cotonti
  * 
- * Date: Aug 6Th, 2026
+ * 
+ * Date: 2026-11-18
  * @package aliasmarketpro
- * @version 2.5.1
+ * @version 3.0.0
  * @author webitproff
  * @copyright Copyright (c) webitproff 2026 | https://github.com/webitproff/aliasmarketpro-cotonti
  * @license BSD
  */
 
+
+
 defined('COT_CODE') or die('Wrong URL');
 
-if (empty($ritem['fieldmrkt_alias']))
-{
-	require_once cot_incfile('aliasmarketpro', 'plug');
-	$ritem['fieldmrkt_alias'] = aliasmarketpro_update($ritem['fieldmrkt_title'], $id);
+if (empty($ritem['fieldmrkt_alias'])) {
+    require_once cot_incfile('aliasmarketpro', 'plug');
+    $ritem['fieldmrkt_alias'] = aliasmarketpro_update(
+        (string) $ritem['fieldmrkt_title'],
+        (int) $id
+    );
 }
