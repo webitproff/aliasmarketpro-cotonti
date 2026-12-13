@@ -10,18 +10,17 @@
 	* Support:          https://abuyfile.com/forums/cotonti/custom/plugs/
 	* Source:           https://github.com/webitproff/aliasmarketpro-cotonti
 	* 
-	* Date: Aug 6Th, 2026
+	* Date: Dec 13Th, 2026
 	*
-	* Date: 2026-11-18
-	* @package aliasmarketpro
-	* @version 3.0.0
+	* @package Alias Market PRO
+	* @version 2.5.1
 	* @author webitproff
-	* @copyright Copyright (c) webitproff 2026 | https://github.com/webitproff/aliasmarketpro-cotonti
+	* @copyright (c) webitproff 2026
 	* @license BSD
 	*/
+	
+	
 -->
-
-
 <!-- BEGIN: MAIN -->
 <div class="container-fluid py-4">
     <h2>{PHP.L.aliasmarketpro_name}</h2>
@@ -45,7 +44,7 @@
 		</li>
 	</ul>
 	
-    <!-- STATISTICS TAB -->
+    <!-- ВКЛАДКА СТАТИСТИКА -->
     <!-- IF {PHP.tab} == 'stats' -->
     <div class="row">
         <div class="col-md-3">
@@ -89,22 +88,19 @@
         <a href="{PHP|cot_url('admin', 'm=config&n=edit&o=plug&p=aliasmarketpro')}" class="btn btn-secondary">
             {PHP.L.Configuration}
 		</a>
-        <a href="{PHP|cot_url('admin', 'm=other&p=aliasmarketpro&a=clear_aliases&tab=stats')}"
-		class="btn btn-danger"
-		onclick="return confirm('{PHP.L.aliasmarketpro_confirm_clear}')">
-            {PHP.L.aliasmarketpro_clear_all}
+		<a href="{PHP|cot_url('admin', 'm=other&p=aliasmarketpro&a=clear_aliases&tab=stats')}" class="btn btn-danger" onclick="return confirm('{PHP.L.aliasmarketpro_confirm_clear}')">
+			{PHP.L.aliasmarketpro_clear_all}
 		</a>
 	</div>
     <!-- ENDIF -->
 	
-    <!-- LISTS & ALIASES TAB -->
+    <!-- ВКЛАДКА СПИСКИ И АЛИАСЫ -->
     <!-- IF {PHP.tab} == 'list' -->
     <div class="table-responsive">
         <table class="table table-bordered table-hover">
             <thead>
                 <tr>
                     <th style="width:60px">ID</th>
-                    <th style="width:100px">{PHP.L.aliasmarketpro_col_pcod}</th>
                     <th>{PHP.L.aliasmarketpro_col_title}</th>
                     <th>{PHP.L.aliasmarketpro_col_metatitle}</th>
                     <th>{PHP.L.aliasmarketpro_col_alias}</th>
@@ -114,67 +110,91 @@
                 <!-- BEGIN: LIST_ROW -->
                 <tr>
                     <td>{LIST_ROW_ID}</td>
-                    <td>{LIST_ROW_PCOD}</td>
                     <td><a href="{LIST_ROW_TITLE_URL}" target="_blank">{LIST_ROW_TITLE}</a></td>
-                    <td>{LIST_ROW_METATITLE}</td>
+                    <td><!-- IF {LIST_ROW_METATITLE} -->{LIST_ROW_METATITLE}<!-- ELSE -->{PHP.L.None}<!-- ENDIF --></td>
                     <td>{LIST_ROW_ALIAS}</td>
 				</tr>
                 <!-- END: LIST_ROW -->
                 <!-- BEGIN: LIST_EMPTY -->
-                <tr><td colspan="5" class="text-center">{PHP.L.aliasmarketpro_no_items}</td></tr>
+                <tr><td colspan="4" class="text-center">{PHP.L.aliasmarketpro_no_items}</td></tr>
                 <!-- END: LIST_EMPTY -->
 			</tbody>
 		</table>
 	</div>
-    <!-- IF {PAGINATION} -->
-    <nav aria-label="Page Pagination" class="mt-3">
-        <div class="text-center mb-2">{PHP.L.Total}: {TOTAL_ENTRIES}, {PHP.L.Onpage}: {ENTRIES_ON_CURRENT_PAGE}</div>
-        <ul class="pagination justify-content-center">{PREVIOUS_PAGE} {PAGINATION} {NEXT_PAGE}</ul>
+	<!-- IF {PAGINATION} -->
+	<nav aria-label="Market Pagination" class="mt-3">
+		<div class="text-center mb-2">{PHP.L.Total}: {TOTAL_ENTRIES}, {PHP.L.Onpage}: {ENTRIES_ON_CURRENT_PAGE}</div>
+		<ul class="pagination justify-content-center">{PREVIOUS_PAGE} {PAGINATION} {NEXT_PAGE}</ul>
 	</nav>
-    <!-- ENDIF -->
+	<!-- ENDIF -->
     <!-- ENDIF -->
 	
-    <!-- MANAGEMENT TAB -->
+    <!-- ВКЛАДКА УПРАВЛЕНИЕ -->
     <!-- IF {PHP.tab} == 'manage' -->
     <form method="post" action="{MANAGE_FORM_URL}">
         <div class="table-responsive">
             <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th style="width:60px">ID</th>
-                        <th style="width:100px">{PHP.L.aliasmarketpro_col_pcod}</th>
-                        <th>{PHP.L.aliasmarketpro_col_title}</th>
-                        <th>{PHP.L.aliasmarketpro_col_metatitle}</th>
-                        <th>{PHP.L.aliasmarketpro_col_alias}</th>
+				<thead>
+					<tr>
+						<th style="width:60px">ID</th>
+						<th>{PHP.L.aliasmarketpro_col_title}</th>
+						<th>{PHP.L.aliasmarketpro_col_metatitle}</th>
+						<th>{PHP.L.aliasmarketpro_col_metadesc}</th>
+						<th>{PHP.L.aliasmarketpro_col_alias}</th>
 					</tr>
 				</thead>
                 <tbody>
-                    <!-- BEGIN: MANAGE_ROW -->
-                    <tr>
-                        <td class="align-middle">
-                            {MANAGE_ID}
-                            <input type="hidden" name="ids[]" value="{MANAGE_ID}">
+					<!-- BEGIN: MANAGE_ROW -->
+					<tr>
+						<td class="align-middle"><a href="{MANAGE_TITLE_URL}" target="_blank">{MANAGE_ID}</a><input type="hidden" name="ids[]" value="{MANAGE_ID}"></td>
+						
+
+						<!-- IF {MANAGE_TITLE} -->
+						<td class="descr-column">
+							<textarea name="title[{MANAGE_ID}]" rows="5" maxlength="255" class="form-control">{MANAGE_TITLE}</textarea>
 						</td>
-                        <td class="align-middle">{MANAGE_PCOD}</td>
-                        <td><input type="text" name="title[{MANAGE_ID}]" value="{MANAGE_TITLE}" class="form-control"></td>
-                        <td><input type="text" name="metatitle[{MANAGE_ID}]" value="{MANAGE_METATITLE}" class="form-control"></td>
-                        <td><input type="text" name="alias[{MANAGE_ID}]" value="{MANAGE_ALIAS}" class="form-control"></td>
+						<!-- ENDIF -->						
+
+						<!-- IF {MANAGE_METATITLE} -->
+						<td class="descr-column">
+							<textarea name="metatitle[{MANAGE_ID}]" rows="5" maxlength="255" class="form-control">{MANAGE_METATITLE}</textarea>
+						</td>
+						<!-- ENDIF -->
+						
+						<!-- IF {MANAGE_METADESC} -->
+						<td class="descr-column">
+							<textarea name="metadesc[{MANAGE_ID}]" rows="5" maxlength="255" class="form-control">{MANAGE_METADESC}</textarea>
+						</td>
+						<!-- ENDIF -->
+
+						<!-- IF {MANAGE_ALIAS} -->
+						<td class="descr-column">
+							<textarea name="alias[{MANAGE_ID}]" rows="3" maxlength="255" class="form-control">{MANAGE_ALIAS}</textarea>
+						</td>
+						<!-- ENDIF -->
+						
 					</tr>
-                    <!-- END: MANAGE_ROW -->
+					<!-- END: MANAGE_ROW -->
                     <!-- BEGIN: MANAGE_EMPTY -->
-                    <tr><td colspan="5" class="text-center">{PHP.L.aliasmarketpro_no_items}</td></tr>
+                    <tr><td colspan="4" class="text-center">{PHP.L.aliasmarketpro_no_items}</td></tr>
                     <!-- END: MANAGE_EMPTY -->
 				</tbody>
 			</table>
 		</div>
         <button type="submit" class="btn btn-success">{PHP.L.Update}</button>
 	</form>
-    <!-- IF {PAGINATION} -->
-    <nav aria-label="Page Pagination" class="mt-3">
-        <div class="text-center mb-2">{PHP.L.Total}: {TOTAL_ENTRIES}, {PHP.L.Onpage}: {ENTRIES_ON_CURRENT_PAGE}</div>
-        <ul class="pagination justify-content-center">{PREVIOUS_PAGE} {PAGINATION} {NEXT_PAGE}</ul>
+	<!-- IF {PAGINATION} -->
+	<nav aria-label="Market Pagination" class="mt-3">
+		<div class="text-center mb-2">{PHP.L.Total}: {TOTAL_ENTRIES}, {PHP.L.Onpage}: {ENTRIES_ON_CURRENT_PAGE}</div>
+		<ul class="pagination justify-content-center">{PREVIOUS_PAGE} {PAGINATION} {NEXT_PAGE}</ul>
 	</nav>
-    <!-- ENDIF -->
+	<!-- ENDIF -->
     <!-- ENDIF -->
 </div>
+<!-- IF {PHP|function_exists('cot_debug_tpl_url')} -->
+<div class="alert alert-secondary mt-5" role="alert">
+    <div class="fw-semibold mb-2 small">{PHP.L.cotcp_path_current_tpl}</div>
+    <div class="text-danger fw-semibold">{PHP|cot_debug_tpl_url()}</div>
+</div>
+<!-- ENDIF -->
 <!-- END: MAIN -->

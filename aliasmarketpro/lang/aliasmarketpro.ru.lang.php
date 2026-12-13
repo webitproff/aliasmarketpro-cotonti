@@ -90,6 +90,7 @@ $L['aliasmarketpro_stats_without_metatitle'] = 'Без Meta Title';
 $L['aliasmarketpro_col_pcod']      = 'Артикул';
 $L['aliasmarketpro_col_title']     = 'Заголовок';
 $L['aliasmarketpro_col_metatitle'] = 'Meta Title';
+$L['aliasmarketpro_col_metadesc'] = 'Meta Описание';
 $L['aliasmarketpro_col_alias']     = 'Алиас';
 $L['aliasmarketpro_no_items']      = 'Товаров нет';
 

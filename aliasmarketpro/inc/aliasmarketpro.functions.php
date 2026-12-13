@@ -22,7 +22,7 @@ declare(strict_types=1);
 defined('COT_CODE') or die('Wrong URL');
 
 require_once cot_incfile('market', 'module');
-
+require_once cot_langfile('aliasmarketpro', 'plug');
 /**
  * Duplicate alias resolution strategies.
  */
