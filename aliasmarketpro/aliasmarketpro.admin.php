@@ -29,7 +29,7 @@ Hooks=tools
 defined('COT_CODE') or die('Wrong URL');
 
 require_once cot_incfile('aliasmarketpro', 'plug');
-require_once cot_langfile('aliasmarketpro', 'plug');
+
 
 $tab = cot_import('tab', 'G', 'ALP') ?: 'stats';
 $a   = cot_import('a',   'G', 'ALP');
@@ -113,16 +113,17 @@ if ($tab === 'list') {
     )->fetchColumn();
 
     $items = Cot::$db->query(
-        'SELECT fieldmrkt_id, fieldmrkt_pcod, fieldmrkt_title, fieldmrkt_alias, fieldmrkt_metatitle, fieldmrkt_cat'
+        'SELECT fieldmrkt_id, fieldmrkt_pcod, fieldmrkt_title, fieldmrkt_alias, fieldmrkt_metatitle, fieldmrkt_cat, fieldmrkt_metadesc'
         . ' FROM ' . Cot::$db->market
         . " WHERE fieldmrkt_title <> '' ORDER BY fieldmrkt_id DESC LIMIT $d, $perPage"
     )->fetchAll();
 
     foreach ($items as $row) {
-        $itemUrl = cot_url('market', [
-            'id' => (int) $row['fieldmrkt_id'],
-            'al' => (string) $row['fieldmrkt_alias'],
-        ]);
+		$itemUrl = cot_url('market', !empty($row['fieldmrkt_alias'])
+			? ['c' => $row['fieldmrkt_cat'], 'al' => $row['fieldmrkt_alias']]
+			: ['c' => $row['fieldmrkt_cat'], 'id' => $row['fieldmrkt_id']]
+		);
+		
         $t->assign([
             'LIST_ROW_ID'        => (int) $row['fieldmrkt_id'],
             'LIST_ROW_PCOD'      => htmlspecialchars((string) $row['fieldmrkt_pcod']),
@@ -130,6 +131,7 @@ if ($tab === 'list') {
             'LIST_ROW_TITLE_URL' => $itemUrl,
             'LIST_ROW_ALIAS'     => htmlspecialchars((string) $row['fieldmrkt_alias']),
             'LIST_ROW_METATITLE' => htmlspecialchars((string) $row['fieldmrkt_metatitle']),
+            'LIST_ROW_METADESC' => htmlspecialchars((string) $row['fieldmrkt_metadesc']),
         ]);
         $t->parse('MAIN.LIST_ROW');
     }
@@ -158,6 +160,7 @@ if ($tab === 'manage') {
         $ids        = (array) ($_POST['ids']       ?? []);
         $titles     = (array) ($_POST['title']     ?? []);
         $metatitles = (array) ($_POST['metatitle'] ?? []);
+        $metadescs = (array) ($_POST['metadesc'] ?? []);
         $aliases    = (array) ($_POST['alias']     ?? []);
 
         foreach ($ids as $id) {
@@ -168,6 +171,7 @@ if ($tab === 'manage') {
 
             $title     = trim((string) ($titles[$id]     ?? ''));
             $metatitle = trim((string) ($metatitles[$id] ?? ''));
+            $metadesc = trim((string) ($metadescs[$id] ?? ''));
             $alias     = trim((string) ($aliases[$id]    ?? ''));
 
             // Sanitize alias: keep only allowed characters
@@ -176,6 +180,7 @@ if ($tab === 'manage') {
             Cot::$db->update(Cot::$db->market, [
                 'fieldmrkt_title'     => $title,
                 'fieldmrkt_metatitle' => $metatitle,
+                'fieldmrkt_metadesc' => $metadesc,
                 'fieldmrkt_alias'     => $alias,
             ], 'fieldmrkt_id = ?', [$id]);
         }
@@ -189,16 +194,18 @@ if ($tab === 'manage') {
     )->fetchColumn();
 
     $items = Cot::$db->query(
-        'SELECT fieldmrkt_id, fieldmrkt_pcod, fieldmrkt_title, fieldmrkt_alias, fieldmrkt_metatitle, fieldmrkt_cat'
+        'SELECT fieldmrkt_id, fieldmrkt_pcod, fieldmrkt_title, fieldmrkt_alias, fieldmrkt_metatitle, fieldmrkt_cat, fieldmrkt_metadesc'
         . ' FROM ' . Cot::$db->market
         . " WHERE fieldmrkt_title <> '' ORDER BY fieldmrkt_id DESC LIMIT $d, $perPage"
     )->fetchAll();
 
     foreach ($items as $row) {
-        $itemUrl = cot_url('market', [
-            'id' => (int) $row['fieldmrkt_id'],
-            'al' => (string) $row['fieldmrkt_alias'],
-        ]);
+
+		$itemUrl = cot_url('market', !empty($row['fieldmrkt_alias'])
+			? ['c' => $row['fieldmrkt_cat'], 'al' => $row['fieldmrkt_alias']]
+			: ['c' => $row['fieldmrkt_cat'], 'id' => $row['fieldmrkt_id']]
+		);
+		
         $t->assign([
             'MANAGE_ID'         => (int) $row['fieldmrkt_id'],
             'MANAGE_PCOD'       => htmlspecialchars((string) $row['fieldmrkt_pcod']),
@@ -206,6 +213,7 @@ if ($tab === 'manage') {
             'MANAGE_TITLE_URL'  => $itemUrl,
             'MANAGE_ALIAS'      => htmlspecialchars((string) $row['fieldmrkt_alias']),
             'MANAGE_METATITLE'  => htmlspecialchars((string) $row['fieldmrkt_metatitle']),
+            'MANAGE_METADESC'  => htmlspecialchars((string) $row['fieldmrkt_metadesc']),
         ]);
         $t->parse('MAIN.MANAGE_ROW');
     }
